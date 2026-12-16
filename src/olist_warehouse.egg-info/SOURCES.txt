@@ -1,0 +1,11 @@
+LICENSE
+README.md
+pyproject.toml
+src/olist_warehouse.egg-info/PKG-INFO
+src/olist_warehouse.egg-info/SOURCES.txt
+src/olist_warehouse.egg-info/dependency_links.txt
+src/olist_warehouse.egg-info/top_level.txt
+src/warehouse/__init__.py
+src/warehouse/db.py
+src/warehouse/load_raw.py
+tests/test_data_quality.py
