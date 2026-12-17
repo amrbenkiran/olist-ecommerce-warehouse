@@ -18,8 +18,8 @@ def scalar(conn, sql: str):
 
 
 def test_orders_loaded(conn):
-    # TODO: make this exact: compare with the row count in docs/data_notes.md
-    assert scalar(conn, "SELECT COUNT(*) FROM raw.orders") > 0
+    # Matches the row count in docs/data_notes.md
+    assert scalar(conn, "SELECT COUNT(*) FROM raw.orders") == 99_441
 
 
 def test_every_order_has_a_customer(conn):
@@ -31,5 +31,11 @@ def test_every_order_has_a_customer(conn):
     assert orphans == 0
 
 
-# TODO (Task 5): add one test of your own, e.g. no negative prices,
-# or every delivered order has a delivery date.
+def test_no_negative_prices(conn):
+    negatives = scalar(conn, "SELECT COUNT(*) FROM raw.order_items WHERE price < 0 OR freight_value < 0")
+    assert negatives == 0
+
+
+def test_review_scores_between_1_and_5(conn):
+    bad = scalar(conn, "SELECT COUNT(*) FROM raw.order_reviews WHERE review_score NOT BETWEEN 1 AND 5")
+    assert bad == 0
